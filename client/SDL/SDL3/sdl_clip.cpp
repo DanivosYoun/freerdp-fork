@@ -158,6 +158,7 @@ bool sdlClip::init(CliprdrClientContext* clip)
 	_ctx->ServerFormatListResponse = sdlClip::ReceiveFormatListResponse;
 	_ctx->ServerFormatDataRequest = sdlClip::ReceiveFormatDataRequest;
 	_ctx->ServerFormatDataResponse = sdlClip::ReceiveFormatDataResponse;
+	cliprdr_file_context_set_locally_available(_file, TRUE);
 
 	return cliprdr_file_context_init(_file, _ctx);
 }
