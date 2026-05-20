@@ -84,7 +84,7 @@ bool SDLConnectionDialog::showError(const char* fmt, ...)
 }
 
 bool SDLConnectionDialog::show()
-{
+{ return false;
 	std::lock_guard lock(_mux);
 	return show(_type_active);
 }
@@ -396,14 +396,14 @@ void SDLConnectionDialog::destroyWindow()
 
 bool SDLConnectionDialog::show(SdlConnectionDialogWrapper::MsgType type, const char* fmt,
                                va_list ap)
-{
+{ return false;
 	std::lock_guard lock(_mux);
 	_msg = print(fmt, ap);
 	return show(type);
 }
 
 bool SDLConnectionDialog::show(SdlConnectionDialogWrapper::MsgType type)
-{
+{ return false;
 	if (SDL_IsMainThread())
 		return updateMsg(type);
 	else
