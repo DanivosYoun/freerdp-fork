@@ -147,17 +147,17 @@ void SdlConnectionDialogWrapper::showError(const std::string& error)
 
 void SdlConnectionDialogWrapper::show(SdlConnectionDialogWrapper::MsgType type,
                                       const std::string& msg)
-{
+{ return;
 	push({ type, msg, true });
 }
 
 void SdlConnectionDialogWrapper::show(bool visible)
-{
+{ return;
 	push(EventArg{ visible });
 }
 
 void SdlConnectionDialogWrapper::handleShow()
-{
+{ return;
 	std::unique_lock lock(_mux);
 	while (!_queue.empty())
 	{
